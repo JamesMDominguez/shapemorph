@@ -22,8 +22,10 @@ Cookie to gem to clover. Every outline has the same 144 points, so a morph moves
 
 ## Install
 
+Each version is a tarball on a GitHub release, so there is no npm account or token involved:
+
 ```sh
-npm install shapemorph
+npm install https://github.com/JamesMDominguez/shapemorph/releases/download/v0.1.0/shapemorph-0.1.0.tgz
 ```
 
 No build step? Copy `dist/shapemorph.min.js` (about 14 KB, core plus DOM drivers in one ES module) into your project and import it:
@@ -106,3 +108,10 @@ The shapes and spring values are modelled on Google's Material 3 Expressive desi
 ## License
 
 MIT © James Dominguez
+
+## Releasing
+
+1. Bump `version` in `package.json` and commit.
+2. `npm pack --pack-destination releases` writes `releases/shapemorph-<version>.tgz` (it builds first; `releases/` is git-ignored).
+3. Tag `v<version>`, push the tag, and attach the tarball to a GitHub release of that tag:
+   `gh release create v<version> releases/shapemorph-<version>.tgz --title "shapemorph <version>"`.
